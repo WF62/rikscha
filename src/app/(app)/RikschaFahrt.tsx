@@ -54,13 +54,13 @@ export default function RikschaFahrt() {
           to   { transform: rotate(360deg); }
         }
         @keyframes flagge-wehen {
-          0%   { transform: rotate(-3deg) skewX(2deg); }
-          18%  { transform: rotate(-16deg) skewX(-6deg); }
-          35%  { transform: rotate(4deg) skewX(4deg); }
-          55%  { transform: rotate(-20deg) skewX(-8deg); }
-          72%  { transform: rotate(6deg) skewX(5deg); }
-          88%  { transform: rotate(-18deg) skewX(-7deg); }
-          100% { transform: rotate(-3deg) skewX(2deg); }
+          0%   { transform: translateY(0px) rotate(0deg); }
+          15%  { transform: translateY(-6px) rotate(-2deg); }
+          30%  { transform: translateY(-2px) rotate(1.5deg); }
+          50%  { transform: translateY(6px) rotate(-1.5deg); }
+          70%  { transform: translateY(2px) rotate(2deg); }
+          85%  { transform: translateY(-5px) rotate(-1.5deg); }
+          100% { transform: translateY(0px) rotate(0deg); }
         }
         @keyframes beine-treten {
           0%,100% { transform: rotate(0deg); }
@@ -98,7 +98,7 @@ export default function RikschaFahrt() {
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               boxShadow: '1px 2px 6px rgba(0,0,0,0.25)',
-              animation: 'flagge-wehen 1.1s ease-in-out infinite',
+              animation: 'flagge-wehen 1.4s ease-in-out infinite',
               transformOrigin: 'right center',
               letterSpacing: '0.02em',
             }}
