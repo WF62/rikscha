@@ -9,6 +9,7 @@ import PilotenNavLink from './PilotenNavLink';
 import PilotenModal from './PilotenModal';
 import SchnellStart from './SchnellStart';
 import Banner from '../(app)/Banner';
+import RikschaFahrt from '../(app)/RikschaFahrt';
 import QrSpenden from './QrSpenden';
 import AusleihenButton from './AusleihenButton';
 import KontaktFormular from './KontaktFormular';
@@ -606,6 +607,7 @@ export default async function WebsitePage() {
         <HamburgerMenu />
       </nav>
       <Banner />
+      <RikschaFahrt />
 
       {/* Aktion Mensch Laufband */}
       <div className="am-ticker" aria-label="Wichtige Ankündigung">
