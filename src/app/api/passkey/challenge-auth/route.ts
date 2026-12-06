@@ -33,10 +33,12 @@ export async function POST(req: NextRequest) {
     })),
   });
 
+  const expires = new Date(Date.now() + 5 * 60 * 1000).toISOString();
   await db.from('rikscha_passkey_challenges').insert({
     kutscher_name: pilot,
     challenge: options.challenge,
     typ: 'authentication',
+    expires_at: expires,
   });
 
   return NextResponse.json(options);
