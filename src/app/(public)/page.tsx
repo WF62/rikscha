@@ -583,6 +583,7 @@ export default async function WebsitePage() {
           <li><a href="#fahrzeuge">Fahrzeuge</a></li>
           <li><a href="#team">Team</a></li>
           <li><a href="#ausbildung">Mitmachen</a></li>
+          <li><a href="#rikscha-hilfe" style={{color:'#FFB347',fontWeight:700}}>🛠️ Hilfe!</a></li>
           <li><a href="#spenden">Spenden</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
           <li><a href="/buchen" className="nav-btn">Fahrt buchen</a></li>
@@ -1111,6 +1112,87 @@ export default async function WebsitePage() {
             <div className="zukunft-card"><span className="zukunft-icon">🗺️</span><h3>{t.zukunft_2_titel}</h3><p style={{fontSize:'0.9rem'}}>{t.zukunft_2_text}</p></div>
             <div className="zukunft-card"><span className="zukunft-icon">🤝</span><h3>{t.zukunft_3_titel}</h3><p style={{fontSize:'0.9rem'}}>{t.zukunft_3_text}</p></div>
             <div className="zukunft-card"><span className="zukunft-icon">🌍</span><h3>{t.zukunft_4_titel}</h3><p style={{fontSize:'0.9rem'}}>{t.zukunft_4_text}</p></div>
+          </div>
+        </div>
+      </section>
+
+      <hr className="section-rule"/>
+
+      {/* Rikschas brauchen Hilfe */}
+      <section style={{background:'#fff8f0',padding:'3.5rem 0',borderTop:'3px solid #E05020',borderBottom:'3px solid #E05020'}} id="rikscha-hilfe">
+        <div className="container" style={{maxWidth:'900px'}}>
+          <div className="eyebrow" style={{color:'#C03010'}}>Dringender Aufruf</div>
+          <h2 style={{color:'#C03010',textWrap:'balance'}}>Unsere Rikschas brauchen Hilfe!</h2>
+          <p style={{maxWidth:'52rem',marginBottom:'2rem'}}>
+            <strong>Flotte Lotte</strong> hat einen Motorschaden und braucht eine größere Reparatur.
+            <strong> Jruuse Piter</strong> soll auf ein bergtaugliches Paralleltandem umgerüstet werden,
+            damit wir noch mehr Menschen erreichen können. Gemeinsam können wir das schaffen!
+          </p>
+
+          {/* Fortschrittsanzeige */}
+          <div style={{background:'#fff',border:'2px solid #E05020',borderRadius:'14px',padding:'1.75rem',marginBottom:'2.5rem',boxShadow:'0 4px 20px rgba(224,80,32,0.12)'}}>
+            <div style={{fontWeight:800,fontSize:'1.15rem',color:'#C03010',marginBottom:'1.25rem',display:'flex',alignItems:'center',gap:'0.6rem'}}>
+              <span style={{fontSize:'1.5rem'}}>🛠️</span>
+              Unsere Fahrzeuge brauchen Hilfe!
+            </div>
+            <div style={{display:'grid',gridTemplateColumns:'1fr auto auto auto',gap:'0.75rem 1rem',alignItems:'center',marginBottom:'1.25rem'}}>
+              <div>
+                <div style={{fontWeight:600,fontSize:'0.95rem'}}>Reparatur Flotte Lotte (Motorschaden)</div>
+                <div style={{fontSize:'0.82rem',color:'#888',marginTop:'0.1rem'}}>+ Umrüstung auf bergtaugliches Paralleltandem</div>
+              </div>
+            </div>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1rem',marginBottom:'1.5rem'}}>
+              <div style={{textAlign:'center',background:'#FFF3E0',border:'2px solid #FF9800',borderRadius:'10px',padding:'1rem 0.5rem'}}>
+                <div style={{fontSize:'1.6rem',fontWeight:800,color:'#E65100',fontFamily:'var(--serif)'}}>4.700 €</div>
+                <div style={{fontSize:'0.78rem',color:'#E65100',marginTop:'0.25rem',fontWeight:600}}>Reparatur &amp; Wartung gesamt</div>
+              </div>
+              <div style={{textAlign:'center',background:'#E8F5E9',border:'2px solid #4CAF50',borderRadius:'10px',padding:'1rem 0.5rem'}}>
+                <div style={{fontSize:'1.6rem',fontWeight:800,color:'#2E7D32',fontFamily:'var(--serif)'}}>1.700 €</div>
+                <div style={{fontSize:'0.78rem',color:'#2E7D32',marginTop:'0.25rem',fontWeight:600}}>Bereits gedeckt</div>
+              </div>
+              <div style={{textAlign:'center',background:'#FFEBEE',border:'2px solid #F44336',borderRadius:'10px',padding:'1rem 0.5rem'}}>
+                <div style={{fontSize:'1.6rem',fontWeight:800,color:'#C62828',fontFamily:'var(--serif)'}}>3.000 €</div>
+                <div style={{fontSize:'0.78rem',color:'#C62828',marginTop:'0.25rem',fontWeight:600}}>Noch fehlen</div>
+              </div>
+            </div>
+            {/* Fortschrittsbalken */}
+            <div style={{height:16,background:'#FFCDD2',borderRadius:8,overflow:'hidden',marginBottom:'0.4rem'}}>
+              <div style={{height:'100%',width:'36%',background:'linear-gradient(90deg,#4CAF50,#8BC34A)',borderRadius:8,transition:'width 0.6s'}} />
+            </div>
+            <div style={{fontSize:'0.78rem',color:'#666',textAlign:'right'}}>36 % gedeckt · noch 3.000 € fehlen</div>
+          </div>
+
+          {/* Flyer + Spendenwege nebeneinander */}
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'2rem',alignItems:'start',marginBottom:'2rem'}}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/flyer/rikscha-hilfe-vb.webp" alt="Unser gemeinsames Rikschaprojekt — Volksbank Köln Bonn Spendenaktion" style={{width:'100%',borderRadius:'12px',boxShadow:'0 6px 24px rgba(0,0,0,0.18)'}} />
+            <div>
+              <h3 style={{fontFamily:'var(--serif)',fontWeight:'normal',fontSize:'1.25rem',marginBottom:'1rem',color:'#1C4A10'}}>Jetzt spenden — so geht&apos;s:</h3>
+              <div style={{display:'flex',flexDirection:'column',gap:'0.75rem'}}>
+                <div style={{background:'#fff',border:'1.5px solid var(--border)',borderRadius:'10px',padding:'1rem 1.1rem'}}>
+                  <div style={{fontWeight:700,marginBottom:'0.3rem'}}>🏦 Kreissparkasse Köln</div>
+                  <div style={{fontSize:'0.82rem',color:'var(--mid)',lineHeight:1.6}}>
+                    Miteinander Kloster Merten e. V.<br/>
+                    IBAN: DE79 3705 0299 0049 0050 40<br/>
+                    <strong>Verwendungszweck: Rikscha-Projekt</strong>
+                  </div>
+                </div>
+                <div style={{background:'#fff3e0',border:'1.5px solid #FF9800',borderRadius:'10px',padding:'1rem 1.1rem'}}>
+                  <div style={{fontWeight:700,marginBottom:'0.3rem',color:'#E65100'}}>🤝 Volksbank Crowdfunding</div>
+                  <div style={{fontSize:'0.82rem',color:'#9A3400',lineHeight:1.6}}>
+                    <strong>„All zesamme"</strong> — Spendenaktion bei der Volksbank Köln Bonn.<br/>
+                    Schon mit <strong>5 Euro</strong> kannst du etwas bewegen!
+                  </div>
+                </div>
+                <div style={{background:'#fff',border:'1.5px solid var(--border)',borderRadius:'10px',padding:'1rem 1.1rem',fontSize:'0.82rem',color:'var(--mid)'}}>
+                  <div style={{fontWeight:700,marginBottom:'0.3rem',color:'var(--ink)'}}>📬 Kontakt</div>
+                  info@miteinanderklostermerten.de<br/>
+                  Im Klostergarten 3–5, 53332 Bornheim-Merten<br/>
+                  Tel. 02227 9206-0
+                </div>
+              </div>
+              <a href="#kontakt" className="btn btn-gold" style={{marginTop:'1.25rem',display:'inline-block'}}>Fragen? Schreib uns →</a>
+            </div>
           </div>
         </div>
       </section>
