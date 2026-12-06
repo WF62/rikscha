@@ -600,6 +600,9 @@ export default async function WebsitePage() {
           <li><a href="#rikscha-hilfe" style={{color:'#FFB347',fontWeight:700}}>🛠️ Hilfe!</a></li>
           <li><a href="#spenden">Spenden</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="/patenschaft">Patenschaft</a></li>
+          <li><a href="/galerie">Galerie</a></li>
+          <li><a href="/sponsoren">Förderer</a></li>
           <li><a href="/buchen" className="nav-btn">Fahrt buchen</a></li>
           <li><PilotenNavLink /></li>
           <li style={{display:'flex',gap:'0.4rem',alignItems:'center'}}><EinfacheSpracheToggle /><ThemeToggle /></li>
