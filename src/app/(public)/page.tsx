@@ -580,21 +580,12 @@ export default async function WebsitePage() {
         </a>
         <ul className="nav-links">
           <li><a href="#fahrten">Fahrten</a></li>
-          <li><a href="#touren">Touren</a></li>
-          <li><a href="#kalender">Kalender</a></li>
           <li><a href="#fahrzeuge">Fahrzeuge</a></li>
-          <li><a href="#stimmen">Stimmen</a></li>
-          <li><a href="#aktuelles">Aktuelles</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
           <li><a href="#team">Team</a></li>
           <li><a href="#ausbildung">Mitmachen</a></li>
-          <li><a href="#foerderer">Förderer</a></li>
           <li><a href="#spenden">Spenden</a></li>
-          <li><a href="/patenschaft">Patenschaft</a></li>
-          <li><a href="/galerie">Galerie</a></li>
-          <li><a href="/sponsoren">Förderer</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
           <li><a href="/buchen" className="nav-btn">Fahrt buchen</a></li>
-          <li><a href="/gutschein" className="nav-btn">Gutschein</a></li>
           <li><PilotenNavLink /></li>
           <li style={{display:'flex',gap:'0.4rem',alignItems:'center'}}><EinfacheSpracheToggle /><ThemeToggle /></li>
         </ul>
@@ -649,23 +640,20 @@ export default async function WebsitePage() {
             <a href="#fahrzeug-flitzer" className="pill pill-flitzer">Flinker Flitzer</a>
             <a href="#fahrzeug-piter" className="pill pill-piter">Jruuse Piter</a>
           </div>
+          <div className="hero-kennzahlen" style={{display:'flex',gap:'1rem',justifyContent:'center',flexWrap:'wrap',marginBottom:'2rem'}}>
+            {([['11','Kutscher'],['3+2','Rikschas'],['500+','Fahrten']] as [string,string][]).map(([z,l])=>(
+              <div key={l} style={{background:'rgba(255,255,255,0.15)',borderRadius:8,padding:'0.5rem 1.1rem',textAlign:'center',minWidth:80}}>
+                <div style={{fontFamily:'var(--serif)',fontSize:'1.5rem',fontWeight:'bold',lineHeight:1}}>{z}</div>
+                <div style={{fontSize:'0.72rem',letterSpacing:'0.08em',textTransform:'uppercase',opacity:0.85,marginTop:2}}>{l}</div>
+              </div>
+            ))}
+          </div>
           <div className="hero-btns">
             <a href="#kontakt" className="btn btn-gold">Fahrt anfragen</a>
             <a href="#fahrten" className="btn btn-outline">Mehr erfahren</a>
           </div>
         </div>
       </section>
-
-      {/* Barrierefreiheit-Hinweis */}
-      <div style={{background:'var(--ground)',padding:'1.5rem 2rem 0'}}>
-        <div className="barrierefreiheit-banner" role="note" aria-label="Hinweis für Menschen mit Behinderung">
-          <span className="bfb-icon" aria-hidden="true">♿</span>
-          <div className="bfb-text">
-            <strong>Neu: Rikschafahrten auch für Menschen mit Behinderung — dank Aktion Mensch</strong>
-            Dank der Förderung durch Aktion Mensch können wir unsere Fahrten nun auch offiziell Menschen mit Behinderung und eingeschränkter Mobilität anbieten — kostenlos, mit Herz und auf Augenhöhe. Begleitpersonen sind selbstverständlich willkommen. Für Menschen mit Demenz steht unser Paralleltandem <em>Jruuse Piter</em> bereit.
-          </div>
-        </div>
-      </div>
 
       <hr className="section-rule"/>
 
@@ -708,29 +696,6 @@ export default async function WebsitePage() {
         </div>
       </section>
 
-      {/* Kennzahlen */}
-      <section className="kennzahlen-section" aria-label="Kennzahlen">
-        <div className="container" style={{textAlign:'center',paddingBottom:'1.5rem'}}>
-          <h2 style={{fontFamily:'var(--serif)',fontWeight:'normal',fontSize:'clamp(1.4rem,3vw,2rem)',color:'#fff',marginBottom:'0.25rem'}}>{t.kennzahlen_h2}</h2>
-        </div>
-        <div className="kennzahlen-grid">
-          {([
-            [t.stat_1_zahl, t.stat_1_label],
-            [t.stat_2_zahl, t.stat_2_label],
-            [t.stat_3_zahl, t.stat_3_label],
-            [t.stat_4_zahl, t.stat_4_label],
-            [t.stat_5_zahl, t.stat_5_label],
-          ] as [string,string][]).map(([zahl, label]) => (
-            <div key={label} className="kenn-kachel">
-              <div className="kenn-zahl">{zahl}</div>
-              <div className="kenn-label">{label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-
-
       <hr className="section-rule"/>
 
       {/* Touren */}
@@ -745,14 +710,7 @@ export default async function WebsitePage() {
             <span className="einfach-alt-block">{t.touren_intro}</span>
             <span className="einfach-neu-block">Wir fahren zu vielen schönen Orten. Zum Beispiel in die Heide, zu Tieren oder an den Rhein.</span>
           </p>
-          <div className="zukunft-grid" style={{marginTop:'2rem'}}>
-            <div className="zukunft-card"><span className="zukunft-icon">🏰</span><h3>{t.tour_1_titel}</h3><p style={{fontSize:'0.9rem'}}>{t.tour_1_text}</p></div>
-            <div className="zukunft-card"><span className="zukunft-icon">🌿</span><h3>{t.tour_2_titel}</h3><p style={{fontSize:'0.9rem'}}>{t.tour_2_text}</p></div>
-            <div className="zukunft-card"><span className="zukunft-icon">🌊</span><h3>{t.tour_3_titel}</h3><p style={{fontSize:'0.9rem'}}>{t.tour_3_text}</p></div>
-            <div className="zukunft-card"><span className="zukunft-icon">🌊</span><h3>{t.tour_4_titel}</h3><p style={{fontSize:'0.9rem'}}>{t.tour_4_text}</p></div>
-          </div>
-
-          <div style={{marginTop:'2.5rem'}}>
+          <div style={{marginTop:'1.5rem'}}>
             <h3 style={{fontFamily:'var(--serif)',fontWeight:'normal',fontSize:'clamp(1.1rem,2vw,1.4rem)',marginBottom:'1rem',color:'var(--ink)'}}>
               Alle Touren auf der Karte
             </h3>
@@ -783,11 +741,6 @@ export default async function WebsitePage() {
               <span style={{fontSize:'2.5rem'}}>🚲</span>
               <div style={{textAlign:'center'}}><div style={{fontWeight:700,fontSize:'1.05rem',marginBottom:'0.3rem'}}>Fahrt anfragen</div><div style={{fontSize:'0.85rem',color:'var(--mid)'}}>Wunschdatum direkt eintragen</div></div>
               <span style={{padding:'0.5rem 1.25rem',background:'#7A4F0B',color:'#fff',borderRadius:'6px',fontSize:'0.85rem',fontWeight:600}}>Jetzt buchen ↗</span>
-            </a>
-            <a href="/api/ical" target="_blank" style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'1rem',padding:'2rem 1.5rem',background:'var(--surface)',borderRadius:'14px',border:'1.5px solid var(--border)',textDecoration:'none',color:'inherit'}}>
-              <span style={{fontSize:'2.5rem'}}>📆</span>
-              <div style={{textAlign:'center'}}><div style={{fontWeight:700,fontSize:'1.05rem',marginBottom:'0.3rem'}}>Kalender abonnieren</div><div style={{fontSize:'0.85rem',color:'var(--mid)'}}>In Outlook, iPhone oder Google</div></div>
-              <span style={{padding:'0.5rem 1.25rem',background:'#2D6B1E',color:'#fff',borderRadius:'6px',fontSize:'0.85rem',fontWeight:600}}>iCal herunterladen ↗</span>
             </a>
           </div>
         </div>
