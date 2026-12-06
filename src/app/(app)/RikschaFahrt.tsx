@@ -54,9 +54,13 @@ export default function RikschaFahrt() {
           to   { transform: rotate(360deg); }
         }
         @keyframes flagge-wehen {
-          0%,100% { transform: skewX(0deg); }
-          25%     { transform: skewX(-4deg); }
-          75%     { transform: skewX(3deg); }
+          0%   { transform: rotate(-3deg) skewX(2deg); }
+          18%  { transform: rotate(-16deg) skewX(-6deg); }
+          35%  { transform: rotate(4deg) skewX(4deg); }
+          55%  { transform: rotate(-20deg) skewX(-8deg); }
+          72%  { transform: rotate(6deg) skewX(5deg); }
+          88%  { transform: rotate(-18deg) skewX(-7deg); }
+          100% { transform: rotate(-3deg) skewX(2deg); }
         }
         @keyframes beine-treten {
           0%,100% { transform: rotate(0deg); }
@@ -94,8 +98,8 @@ export default function RikschaFahrt() {
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               boxShadow: '1px 2px 6px rgba(0,0,0,0.25)',
-              animation: 'flagge-wehen 1.8s ease-in-out infinite',
-              transformOrigin: 'left center',
+              animation: 'flagge-wehen 1.1s ease-in-out infinite',
+              transformOrigin: 'right center',
               letterSpacing: '0.02em',
             }}
           >
@@ -110,66 +114,77 @@ export default function RikschaFahrt() {
           }} />
         </div>
 
-        {/* Rikscha SVG */}
+        {/* Rikscha SVG — Fahrtrichtung RECHTS: Gäste vorne (rechts), Kutscher hinten erhöht (links) */}
         <svg
-          width="150"
-          height="88"
-          viewBox="0 0 150 88"
+          width="165"
+          height="90"
+          viewBox="0 0 165 90"
           xmlns="http://www.w3.org/2000/svg"
           style={{ display: 'block', flexShrink: 0 }}
         >
-          {/* Hinterrad */}
-          <g style={{ transformOrigin: '108px 68px', animation: 'rad-drehen 0.7s linear infinite' }}>
-            <circle cx="108" cy="68" r="20" fill="none" stroke="#3D2B1F" strokeWidth="3.5"/>
-            <line x1="108" y1="48" x2="108" y2="88" stroke="#3D2B1F" strokeWidth="1.5"/>
-            <line x1="88" y1="68" x2="128" y2="68" stroke="#3D2B1F" strokeWidth="1.5"/>
-            <line x1="94" y1="54" x2="122" y2="82" stroke="#3D2B1F" strokeWidth="1.5"/>
-            <line x1="122" y1="54" x2="94" y2="82" stroke="#3D2B1F" strokeWidth="1.5"/>
-            <circle cx="108" cy="68" r="4" fill="#3D2B1F"/>
+          {/* Hinterrad (links = hinten beim Kutscher) */}
+          <g style={{ transformOrigin: '30px 68px', animation: 'rad-drehen 0.7s linear infinite' }}>
+            <circle cx="30" cy="68" r="21" fill="none" stroke="#3D2B1F" strokeWidth="3.5"/>
+            <line x1="30" y1="47" x2="30" y2="89" stroke="#3D2B1F" strokeWidth="1.5"/>
+            <line x1="9" y1="68" x2="51" y2="68" stroke="#3D2B1F" strokeWidth="1.5"/>
+            <line x1="15" y1="53" x2="45" y2="83" stroke="#3D2B1F" strokeWidth="1.5"/>
+            <line x1="45" y1="53" x2="15" y2="83" stroke="#3D2B1F" strokeWidth="1.5"/>
+            <circle cx="30" cy="68" r="4" fill="#3D2B1F"/>
           </g>
 
-          {/* Vorderrad */}
-          <g style={{ transformOrigin: '30px 70px', animation: 'rad-drehen 0.7s linear infinite' }}>
-            <circle cx="30" cy="70" r="17" fill="none" stroke="#3D2B1F" strokeWidth="3"/>
-            <line x1="30" y1="53" x2="30" y2="87" stroke="#3D2B1F" strokeWidth="1.5"/>
-            <line x1="13" y1="70" x2="47" y2="70" stroke="#3D2B1F" strokeWidth="1.5"/>
-            <line x1="19" y1="58" x2="41" y2="82" stroke="#3D2B1F" strokeWidth="1.5"/>
-            <line x1="41" y1="58" x2="19" y2="82" stroke="#3D2B1F" strokeWidth="1.5"/>
-            <circle cx="30" cy="70" r="3.5" fill="#3D2B1F"/>
+          {/* Vorderrad (rechts = vorne bei den Gästen) */}
+          <g style={{ transformOrigin: '138px 70px', animation: 'rad-drehen 0.7s linear infinite' }}>
+            <circle cx="138" cy="70" r="19" fill="none" stroke="#3D2B1F" strokeWidth="3"/>
+            <line x1="138" y1="51" x2="138" y2="89" stroke="#3D2B1F" strokeWidth="1.5"/>
+            <line x1="119" y1="70" x2="157" y2="70" stroke="#3D2B1F" strokeWidth="1.5"/>
+            <line x1="125" y1="56" x2="151" y2="84" stroke="#3D2B1F" strokeWidth="1.5"/>
+            <line x1="151" y1="56" x2="125" y2="84" stroke="#3D2B1F" strokeWidth="1.5"/>
+            <circle cx="138" cy="70" r="3.5" fill="#3D2B1F"/>
           </g>
 
-          {/* Rahmen */}
-          <path d="M30 53 L50 40 L90 40 L108 48" fill="none" stroke="#2D6B1E" strokeWidth="3.5" strokeLinecap="round"/>
-          <line x1="50" y1="40" x2="50" y2="70" stroke="#2D6B1E" strokeWidth="3" strokeLinecap="round"/>
-          <line x1="50" y1="70" x2="30" y2="70" stroke="#2D6B1E" strokeWidth="3"/>
+          {/* Hauptrahmen: Hinterachse → vorne zur Kabine */}
+          <path d="M30 52 L44 42 L88 42 L105 48" fill="none" stroke="#2D6B1E" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
+          {/* Erhöhter Sattelaufsatz (Kutscher sitzt höher) */}
+          <path d="M38 52 L44 26 L60 24" fill="none" stroke="#2D6B1E" strokeWidth="3" strokeLinecap="round"/>
+          {/* Sattel */}
+          <line x1="38" y1="25" x2="58" y2="23" stroke="#3D2B1F" strokeWidth="3" strokeLinecap="round"/>
 
-          {/* Kabine / Fahrgastraum */}
-          <path d="M14 70 L14 32 Q14 24 22 24 L70 24 Q78 24 78 32 L78 70 Z" fill="#E05020" opacity="0.9"/>
+          {/* Pedale / Kurbel */}
+          <g style={{ transformOrigin: '30px 50px', animation: 'beine-treten 0.7s linear infinite' }}>
+            <circle cx="30" cy="50" r="5" fill="none" stroke="#6B5C44" strokeWidth="2.5"/>
+            <line x1="30" y1="45" x2="27" y2="40" stroke="#6B5C44" strokeWidth="2.5" strokeLinecap="round"/>
+            <line x1="30" y1="55" x2="33" y2="60" stroke="#6B5C44" strokeWidth="2.5" strokeLinecap="round"/>
+          </g>
+
+          {/* Lenker (von Kutscher nach vorne) */}
+          <path d="M56 30 L82 40" fill="none" stroke="#3D2B1F" strokeWidth="2.5" strokeLinecap="round"/>
+          <line x1="78" y1="36" x2="90" y2="44" stroke="#3D2B1F" strokeWidth="2.5" strokeLinecap="round"/>
+
+          {/* Kutscher (hinten links, ERHÖHT) */}
+          <circle cx="54" cy="12" r="8" fill="#6B5C44"/>
+          <path d="M46 12 Q46 3 54 3 Q62 3 62 12" fill="#2D6B1E"/>
+          <line x1="44" y1="12" x2="64" y2="12" stroke="#2D6B1E" strokeWidth="2"/>
+          <path d="M54 20 L52 36 L48 50" fill="none" stroke="#6B5C44" strokeWidth="3.5" strokeLinecap="round"/>
+          <path d="M52 30 L78 38" fill="none" stroke="#6B5C44" strokeWidth="2.5" strokeLinecap="round"/>
+
+          {/* Fahrgastkabine (vorne rechts, BREITER und TIEFER als Kutscher) */}
+          <path d="M90 48 L90 20 Q90 14 96 14 L152 14 Q158 14 158 20 L158 70 L90 70 Z" fill="#E05020" opacity="0.92"/>
           {/* Kabinen-Dach */}
-          <rect x="12" y="22" width="68" height="6" fill="#C03010" rx="3"/>
-          {/* Fenster */}
-          <rect x="18" y="34" width="22" height="20" fill="rgba(255,255,255,0.35)" rx="3"/>
-          <rect x="46" y="34" width="22" height="20" fill="rgba(255,255,255,0.35)" rx="3"/>
-          {/* Kabine Unterkante Kontur */}
-          <line x1="14" y1="70" x2="78" y2="70" stroke="#C03010" strokeWidth="2"/>
+          <path d="M88 16 L88 12 Q88 8 94 8 L154 8 Q160 8 160 12 L160 16 Z" fill="#C03010"/>
+          {/* Fenster Gast 1 */}
+          <rect x="94" y="22" width="27" height="22" fill="rgba(255,255,255,0.3)" rx="3"/>
+          {/* Fenster Gast 2 */}
+          <rect x="127" y="22" width="27" height="22" fill="rgba(255,255,255,0.3)" rx="3"/>
+          {/* Gast 1 Silhouette */}
+          <circle cx="107" cy="20" r="6" fill="rgba(90,70,50,0.65)"/>
+          <path d="M102 26 Q102 22 107 22 Q112 22 112 26" fill="rgba(90,70,50,0.45)"/>
+          {/* Gast 2 Silhouette */}
+          <circle cx="140" cy="20" r="6" fill="rgba(90,70,50,0.65)"/>
+          <path d="M135 26 Q135 22 140 22 Q145 22 145 26" fill="rgba(90,70,50,0.45)"/>
+          <line x1="90" y1="70" x2="158" y2="70" stroke="#C03010" strokeWidth="2"/>
 
-          {/* Fahrer — Kopf */}
-          <circle cx="104" cy="22" r="8" fill="#6B5C44"/>
-          {/* Helm */}
-          <path d="M96 22 Q96 13 104 13 Q112 13 112 22" fill="#2D6B1E"/>
-          {/* Fahrer — Oberkörper */}
-          <line x1="104" y1="30" x2="102" y2="48" stroke="#6B5C44" strokeWidth="3.5" strokeLinecap="round"/>
-          {/* Fahrer — Lenker */}
-          <path d="M78 42 Q88 36 102 42" fill="none" stroke="#3D2B1F" strokeWidth="2.5" strokeLinecap="round"/>
-          {/* Fahrer — Beine / Pedale */}
-          <g style={{ transformOrigin: '104px 55px', animation: 'beine-treten 0.7s linear infinite' }}>
-            <circle cx="104" cy="55" r="5" fill="none" stroke="#6B5C44" strokeWidth="2.5"/>
-            <line x1="104" y1="50" x2="104" y2="45" stroke="#6B5C44" strokeWidth="2.5" strokeLinecap="round"/>
-            <line x1="104" y1="60" x2="100" y2="65" stroke="#6B5C44" strokeWidth="2.5" strokeLinecap="round"/>
-          </g>
-
-          {/* Seilbefestigung an Rikscha */}
-          <circle cx="14" cy="47" r="3" fill="#C03010"/>
+          {/* Seilbefestigung hinten an der Rikscha */}
+          <circle cx="8" cy="42" r="3" fill="#C03010"/>
         </svg>
       </div>
     </>
