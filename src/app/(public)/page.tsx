@@ -1299,8 +1299,21 @@ export default async function WebsitePage() {
           {' · '}Ehrenamtliches Projekt der <a href="#">GFO</a>
           {' · '}📞 <a href="tel:022279328383">02227 9328383</a>
         </p>
+        <p style={{marginTop:'0.75rem',marginBottom:'0.25rem',fontSize:'0.72rem',letterSpacing:'0.1em',textTransform:'uppercase',color:'rgba(255,255,255,0.4)'}}>Weitere Seiten</p>
+        <p style={{fontSize:'0.9rem',color:'rgba(255,255,255,0.85)',marginBottom:'0.75rem',display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'0.25rem 0'}}>
+          <a href="/kalender" style={{color:'#C8881A',padding:'0.3rem 0.75rem',border:'1px solid rgba(200,136,26,0.4)',borderRadius:'4px',textDecoration:'none',display:'inline-block'}}>📅 Kalender</a>
+          {' '}
+          <a href="/galerie" style={{color:'#C8881A',padding:'0.3rem 0.75rem',border:'1px solid rgba(200,136,26,0.4)',borderRadius:'4px',textDecoration:'none',display:'inline-block'}}>📸 Galerie</a>
+          {' '}
+          <a href="/patenschaft" style={{color:'#C8881A',padding:'0.3rem 0.75rem',border:'1px solid rgba(200,136,26,0.4)',borderRadius:'4px',textDecoration:'none',display:'inline-block'}}>🤝 Patenschaft</a>
+          {' '}
+          <a href="/sponsoren" style={{color:'#C8881A',padding:'0.3rem 0.75rem',border:'1px solid rgba(200,136,26,0.4)',borderRadius:'4px',textDecoration:'none',display:'inline-block'}}>🏆 Förderer</a>
+          {' '}
+          <a href="/buchen" style={{color:'#C8881A',padding:'0.3rem 0.75rem',border:'1px solid rgba(200,136,26,0.4)',borderRadius:'4px',textDecoration:'none',display:'inline-block'}}>🚲 Fahrt buchen</a>
+          {' '}
+          <a href="/gutschein" style={{color:'#C8881A',padding:'0.3rem 0.75rem',border:'1px solid rgba(200,136,26,0.4)',borderRadius:'4px',textDecoration:'none',display:'inline-block'}}>🎁 Gutschein</a>
+        </p>
         <p style={{marginTop:'0.6rem',fontSize:'0.78rem',color:'rgba(255,255,255,0.65)'}}>
-          <a href="/sponsoren">Förderer & Sponsoren</a> &nbsp;·&nbsp;
           <a href="/flyer">Flyer</a> &nbsp;·&nbsp;
           <a href="/flyer2">Flyer A4</a> &nbsp;·&nbsp;
           <a href="/handout">Handzettel</a> &nbsp;·&nbsp;
