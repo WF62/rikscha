@@ -628,7 +628,7 @@ export default async function WebsitePage() {
       <section className="hero">
         <div className="container">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://hcbqmqyxpasojbrewnps.supabase.co/storage/v1/object/public/piloten-dateien/1789230837654-o3j4ecfxsw.png" alt="Mertener Rikschakutscher Logo" style={{width:160,height:160,margin:'0 auto 1.5rem',display:'block',borderRadius:'18%',background:'rgba(255,255,255,0.18)',padding:'20px',objectFit:'contain'}} />
+          <img src="/flyer/rikschakutscher.webp" alt="Die Mertener Rikschakutscher — Mobilität, Begegnung und Lebensfreude in Merten" style={{width:'min(340px,90vw)',margin:'0 auto 1.5rem',display:'block',borderRadius:'12px',boxShadow:'0 8px 32px rgba(0,0,0,0.35)'}} />
           <div className="hero-eyebrow">{t.hero_eyebrow}</div>
           <h1>{t.hero_titel}</h1>
           <p className="hero-sub">
@@ -710,6 +710,8 @@ export default async function WebsitePage() {
             <span className="einfach-alt-block">{t.touren_intro}</span>
             <span className="einfach-neu-block">Wir fahren zu vielen schönen Orten. Zum Beispiel in die Heide, zu Tieren oder an den Rhein.</span>
           </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/flyer/ausflugsziele.webp" alt="Unsere Ausfahrten und Ausflugsziele — Mertener Heide, Rhein, Brühler Schloss und mehr" style={{width:'min(360px,100%)',display:'block',margin:'1.5rem auto',borderRadius:'12px',boxShadow:'0 4px 20px rgba(0,0,0,0.12)'}} />
           <div style={{marginTop:'1.5rem'}}>
             <h3 style={{fontFamily:'var(--serif)',fontWeight:'normal',fontSize:'clamp(1.1rem,2vw,1.4rem)',marginBottom:'1rem',color:'var(--ink)'}}>
               Alle Touren auf der Karte
@@ -767,13 +769,10 @@ export default async function WebsitePage() {
           <div className="fahrzeug-list">
             <div className="fahrzeug-row" id="fahrzeug-lotte">
               <div className="fahrzeug-foto-wrap">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 {t.foto_lotte
                   ? <img src={t.foto_lotte} alt="Flotte Lotte" />
-                  : <div className="fahrzeug-placeholder placeholder-lotte">
-                      <svg viewBox="0 0 64 40" fill="none" width="52" height="52"><circle cx="12" cy="32" r="7" stroke="currentColor" strokeWidth="2.5"/><circle cx="52" cy="32" r="7" stroke="currentColor" strokeWidth="2.5"/><rect x="16" y="10" width="28" height="18" rx="3" stroke="currentColor" strokeWidth="2"/><line x1="12" y1="25" x2="30" y2="25" stroke="currentColor" strokeWidth="2"/><line x1="44" y1="14" x2="52" y2="25" stroke="currentColor" strokeWidth="2"/></svg>
-                      Rikscha
-                      <span className="foto-folgt">Foto folgt</span>
-                    </div>
+                  : <img src="/flyer/flotte-lotte.png" alt="Flotte Lotte — E-Rikscha für 2 Gäste" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'inherit'}} />
                 }
               </div>
               <div>
@@ -788,13 +787,10 @@ export default async function WebsitePage() {
             </div>
             <div className="fahrzeug-row" id="fahrzeug-flitzer">
               <div className="fahrzeug-foto-wrap">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 {t.foto_flitzer
                   ? <img src={t.foto_flitzer} alt="Flinker Flitzer" />
-                  : <div className="fahrzeug-placeholder placeholder-flitzer">
-                      <svg viewBox="0 0 64 40" fill="none" width="52" height="52"><circle cx="10" cy="32" r="7" stroke="currentColor" strokeWidth="2.5"/><circle cx="54" cy="32" r="7" stroke="currentColor" strokeWidth="2.5"/><ellipse cx="32" cy="22" rx="20" ry="9" stroke="currentColor" strokeWidth="2"/><line x1="10" y1="25" x2="12" y2="32" stroke="currentColor" strokeWidth="2"/><line x1="52" y1="22" x2="54" y2="25" stroke="currentColor" strokeWidth="2"/></svg>
-                      Liegetandem
-                      <span className="foto-folgt">Foto folgt</span>
-                    </div>
+                  : <img src="/flyer/flinker-flitzer.png" alt="Flinker Flitzer — E-Liegetandem für 1 Gast" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'inherit'}} />
                 }
               </div>
               <div>
@@ -809,13 +805,10 @@ export default async function WebsitePage() {
             </div>
             <div className="fahrzeug-row" id="fahrzeug-piter">
               <div className="fahrzeug-foto-wrap">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 {t.foto_piter
                   ? <img src={t.foto_piter} alt="Jruuse Piter" />
-                  : <div className="fahrzeug-placeholder placeholder-piter">
-                      <svg viewBox="0 0 64 40" fill="none" width="52" height="52"><circle cx="10" cy="32" r="7" stroke="currentColor" strokeWidth="2.5"/><circle cx="54" cy="32" r="7" stroke="currentColor" strokeWidth="2.5"/><rect x="16" y="14" width="32" height="14" rx="2" stroke="currentColor" strokeWidth="2"/><line x1="10" y1="25" x2="16" y2="25" stroke="currentColor" strokeWidth="2"/><line x1="48" y1="21" x2="54" y2="25" stroke="currentColor" strokeWidth="2"/><line x1="28" y1="14" x2="28" y2="28" stroke="currentColor" strokeWidth="1.5"/></svg>
-                      Paralleltandem
-                      <span className="foto-folgt">Foto folgt</span>
-                    </div>
+                  : <img src="/flyer/jruuse-piter.png" alt="Jruuse Piter — E-Paralleltandem für 1 Gast" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'inherit'}} />
                 }
               </div>
               <div>
@@ -844,6 +837,8 @@ export default async function WebsitePage() {
             <span className="einfach-alt-block">{t.team_text}</span>
             <span className="einfach-neu-block">Alle machen das freiwillig und ohne Bezahlung. Sie fahren gerne Fahrrad und haben Freude daran, Menschen zu helfen.</span>
           </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/flyer/team.webp" alt="Unser Team — 11 ehrenamtliche Kutscherinnen und Kutscher" style={{width:'min(380px,100%)',display:'block',margin:'1.5rem auto',borderRadius:'12px',boxShadow:'0 4px 20px rgba(0,0,0,0.15)'}} />
           <div className="piloten-grid">
             {['A|Antje','D|Doro','G|Guido','HH|Hans-Heinrich','H|Helenah','H|Heribert','Ho|Holger','L|Lucia','R|Rolf','S|Sabine','W|Walter','We|Werner'].map(p => {
               const [initials, name] = p.split('|');
@@ -978,6 +973,8 @@ export default async function WebsitePage() {
             </div>
           </div>
 
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/flyer/ziel2027.png" alt="Unser Ziel für 2027: Ein Pool mit 5 Fahrzeugen für noch mehr Ausfahrten in Merten und Umgebung" style={{width:'min(420px,100%)',display:'block',margin:'1.5rem auto',borderRadius:'12px',boxShadow:'0 4px 20px rgba(0,0,0,0.12)'}} />
           <h2 style={{marginTop:'1.75rem'}}>Zwei neue Rikschas für 2027</h2>
           <p style={{maxWidth:'42rem',marginBottom:'0.75rem'}}>
             Der kath. Förderverein Sankt Martin Merten hat erneut Förderanträge bei{' '}
@@ -1149,6 +1146,12 @@ export default async function WebsitePage() {
             <span className="einfach-alt-block">{t.spenden_text}</span>
             <span className="einfach-neu-block">Wer möchte, kann uns Geld geben. Das Geld hilft uns, die Rikschas zu pflegen. Aber es ist freiwillig.</span>
           </p>
+          <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',justifyContent:'center',margin:'1.5rem 0',alignItems:'center'}}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/flyer/allzesamme.png" alt="All zesamme — Unsere Spendenaktion bei der Volksbank Köln Bonn" style={{width:'min(280px,100%)',borderRadius:'10px',boxShadow:'0 4px 16px rgba(0,0,0,0.15)'}} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/flyer/5euro.png" alt="Schon mit 5 Euro kannst du etwas bewegen!" style={{width:'min(280px,100%)',borderRadius:'10px',boxShadow:'0 4px 16px rgba(0,0,0,0.15)'}} />
+          </div>
           <div className="spenden-grid">
             <div className="spenden-card">
               <h3>🏦 Kreissparkasse Köln</h3>
