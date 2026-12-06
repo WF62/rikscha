@@ -558,6 +558,19 @@ export default async function WebsitePage() {
         :root[data-theme="dark"] .pilot-card h3 { color: var(--ink); }
         :root[data-theme="dark"] .pilot-card p { color: var(--mid); }
 
+        /* Hero zwei Spalten */
+        @media (max-width: 700px) {
+          .hero-two-col { grid-template-columns: 1fr !important; }
+          .hero-two-col > div { text-align: center !important; }
+          .hero-two-col > div .hero-eyebrow,
+          .hero-two-col > div h1,
+          .hero-two-col > div p,
+          .hero-two-col > div .vehicle-pills,
+          .hero-two-col > div .hero-kennzahlen,
+          .hero-two-col > div .hero-btns { text-align: center !important; justify-content: center !important; }
+          .hero-two-col > img { max-width: 280px !important; order: -1; }
+        }
+
         /* Einfache Sprache */
         .einfach-alt { display: inline; }
         .einfach-neu { display: none; }
@@ -627,31 +640,35 @@ export default async function WebsitePage() {
 
       {/* Hero */}
       <section className="hero">
-        <div className="container">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/flyer/rikschakutscher.webp" alt="Die Mertener Rikschakutscher — Mobilität, Begegnung und Lebensfreude in Merten" style={{width:'min(340px,90vw)',margin:'0 auto 1.5rem',display:'block',borderRadius:'12px',boxShadow:'0 8px 32px rgba(0,0,0,0.35)'}} />
-          <div className="hero-eyebrow">{t.hero_eyebrow}</div>
-          <h1>{t.hero_titel}</h1>
-          <p className="hero-sub">
-            <span className="einfach-alt-block">{t.hero_sub}</span>
-            <span className="einfach-neu-block">Wir fahren Menschen durch Merten. Mit einem Fahrrad-Taxi. Das nennt man Rikscha. Die Fahrten kosten nichts. Alle sind willkommen.</span>
-          </p>
-          <div className="vehicle-pills">
-            <a href="#fahrzeug-lotte" className="pill pill-lotte">Flotte Lotte</a>
-            <a href="#fahrzeug-flitzer" className="pill pill-flitzer">Flinker Flitzer</a>
-            <a href="#fahrzeug-piter" className="pill pill-piter">Jruuse Piter</a>
-          </div>
-          <div className="hero-kennzahlen" style={{display:'flex',gap:'1rem',justifyContent:'center',flexWrap:'wrap',marginBottom:'2rem'}}>
-            {([['11','Kutscher'],['3+2','Rikschas'],['500+','Fahrten']] as [string,string][]).map(([z,l])=>(
-              <div key={l} style={{background:'rgba(255,255,255,0.15)',borderRadius:8,padding:'0.5rem 1.1rem',textAlign:'center',minWidth:80}}>
-                <div style={{fontFamily:'var(--serif)',fontSize:'1.5rem',fontWeight:'bold',lineHeight:1}}>{z}</div>
-                <div style={{fontSize:'0.72rem',letterSpacing:'0.08em',textTransform:'uppercase',opacity:0.85,marginTop:2}}>{l}</div>
+        <div className="container" style={{maxWidth:'1100px'}}>
+          <div className="hero-two-col" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'2.5rem',alignItems:'center'}}>
+            <div style={{textAlign:'left'}}>
+              <div className="hero-eyebrow" style={{textAlign:'left',justifyContent:'flex-start'}}>{t.hero_eyebrow}</div>
+              <h1 style={{textAlign:'left'}}>{t.hero_titel}</h1>
+              <p className="hero-sub" style={{textAlign:'left'}}>
+                <span className="einfach-alt-block">{t.hero_sub}</span>
+                <span className="einfach-neu-block">Wir fahren Menschen durch Merten. Mit einem Fahrrad-Taxi. Das nennt man Rikscha. Die Fahrten kosten nichts. Alle sind willkommen.</span>
+              </p>
+              <div className="vehicle-pills" style={{justifyContent:'flex-start'}}>
+                <a href="#fahrzeug-lotte" className="pill pill-lotte">Flotte Lotte</a>
+                <a href="#fahrzeug-flitzer" className="pill pill-flitzer">Flinker Flitzer</a>
+                <a href="#fahrzeug-piter" className="pill pill-piter">Jruuse Piter</a>
               </div>
-            ))}
-          </div>
-          <div className="hero-btns">
-            <a href="#kontakt" className="btn btn-gold">Fahrt anfragen</a>
-            <a href="#fahrten" className="btn btn-outline">Mehr erfahren</a>
+              <div className="hero-kennzahlen" style={{display:'flex',gap:'1rem',flexWrap:'wrap',marginBottom:'2rem',justifyContent:'flex-start'}}>
+                {([['11','Kutscher'],['3+2','Rikschas'],['500+','Fahrten']] as [string,string][]).map(([z,l])=>(
+                  <div key={l} style={{background:'rgba(255,255,255,0.15)',borderRadius:8,padding:'0.5rem 1.1rem',textAlign:'center',minWidth:80}}>
+                    <div style={{fontFamily:'var(--serif)',fontSize:'1.5rem',fontWeight:'bold',lineHeight:1}}>{z}</div>
+                    <div style={{fontSize:'0.72rem',letterSpacing:'0.08em',textTransform:'uppercase',opacity:0.85,marginTop:2}}>{l}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="hero-btns" style={{justifyContent:'flex-start'}}>
+                <a href="#kontakt" className="btn btn-gold">Fahrt anfragen</a>
+                <a href="#fahrten" className="btn btn-outline">Mehr erfahren</a>
+              </div>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/flyer/rikschakutscher.webp" alt="Die Mertener Rikschakutscher — Mobilität, Begegnung und Lebensfreude in Merten" style={{width:'100%',maxWidth:400,margin:'0 auto',display:'block',borderRadius:'14px',boxShadow:'0 8px 36px rgba(0,0,0,0.4)'}} />
           </div>
         </div>
       </section>
@@ -711,13 +728,15 @@ export default async function WebsitePage() {
             <span className="einfach-alt-block">{t.touren_intro}</span>
             <span className="einfach-neu-block">Wir fahren zu vielen schönen Orten. Zum Beispiel in die Heide, zu Tieren oder an den Rhein.</span>
           </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/flyer/ausflugsziele.webp" alt="Unsere Ausfahrten und Ausflugsziele — Mertener Heide, Rhein, Brühler Schloss und mehr" style={{width:'min(360px,100%)',display:'block',margin:'1.5rem auto',borderRadius:'12px',boxShadow:'0 4px 20px rgba(0,0,0,0.12)'}} />
-          <div style={{marginTop:'1.5rem'}}>
-            <h3 style={{fontFamily:'var(--serif)',fontWeight:'normal',fontSize:'clamp(1.1rem,2vw,1.4rem)',marginBottom:'1rem',color:'var(--ink)'}}>
-              Alle Touren auf der Karte
-            </h3>
-            <TourenKarte />
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'2rem',alignItems:'start',marginTop:'1.5rem'}}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/flyer/ausflugsziele.webp" alt="Unsere Ausfahrten und Ausflugsziele — Mertener Heide, Rhein, Brühler Schloss und mehr" style={{width:'100%',maxWidth:360,borderRadius:'12px',boxShadow:'0 4px 20px rgba(0,0,0,0.12)'}} />
+            <div>
+              <h3 style={{fontFamily:'var(--serif)',fontWeight:'normal',fontSize:'clamp(1.1rem,2vw,1.4rem)',marginBottom:'1rem',color:'var(--ink)'}}>
+                Alle Touren auf der Karte
+              </h3>
+              <TourenKarte />
+            </div>
           </div>
         </div>
       </section>      <hr className="section-rule"/>
@@ -834,12 +853,16 @@ export default async function WebsitePage() {
             <span className="einfach-alt-block">{t.team_h2}</span>
             <span className="einfach-neu-block">Elf Personen fahren freiwillig Rikscha.</span>
           </h2>
-          <p>
-            <span className="einfach-alt-block">{t.team_text}</span>
-            <span className="einfach-neu-block">Alle machen das freiwillig und ohne Bezahlung. Sie fahren gerne Fahrrad und haben Freude daran, Menschen zu helfen.</span>
-          </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/flyer/team.webp" alt="Unser Team — 11 ehrenamtliche Kutscherinnen und Kutscher" style={{width:'min(380px,100%)',display:'block',margin:'1.5rem auto',borderRadius:'12px',boxShadow:'0 4px 20px rgba(0,0,0,0.15)'}} />
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'2rem',alignItems:'center',marginBottom:'2rem'}}>
+            <div>
+              <p>
+                <span className="einfach-alt-block">{t.team_text}</span>
+                <span className="einfach-neu-block">Alle machen das freiwillig und ohne Bezahlung. Sie fahren gerne Fahrrad und haben Freude daran, Menschen zu helfen.</span>
+              </p>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/flyer/team.webp" alt="Unser Team — 11 ehrenamtliche Kutscherinnen und Kutscher" style={{width:'100%',maxWidth:400,display:'block',margin:'0 auto',borderRadius:'12px',boxShadow:'0 4px 20px rgba(0,0,0,0.15)'}} />
+          </div>
           <div className="piloten-grid">
             {['A|Antje','D|Doro','G|Guido','HH|Hans-Heinrich','H|Helenah','H|Heribert','Ho|Holger','L|Lucia','R|Rolf','S|Sabine','W|Walter','We|Werner'].map(p => {
               const [initials, name] = p.split('|');
