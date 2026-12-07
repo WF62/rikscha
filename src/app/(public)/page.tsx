@@ -1017,6 +1017,24 @@ export default async function WebsitePage() {
             ermöglicht durch die Förderung von Aktion Mensch. Begleitpersonen sind herzlich willkommen.
           </p>
 
+          {/* Interaktive Konvoi-Animation */}
+          <div style={{margin:'2rem 0 2.5rem',borderRadius:'12px',overflow:'hidden',boxShadow:'0 4px 24px rgba(0,0,0,0.12)',border:'1.5px solid var(--border)',background:'#fff'}}>
+            <div style={{padding:'1rem 1.25rem 0.5rem',background:'#EAF3E8',borderBottom:'1px solid var(--border)',display:'flex',alignItems:'center',gap:'0.75rem',flexWrap:'wrap'}}>
+              <span style={{fontSize:'1.4rem'}}>🚲</span>
+              <div>
+                <strong style={{fontSize:'1rem',color:'var(--ink)'}}>Die Flotte 2027 — alle 5 Fahrzeuge im Überblick</strong>
+                <div style={{fontSize:'0.82rem',color:'var(--mid)'}}>GFO &amp; Kirchengemeinde St. Martin Merten · interaktive Vorschau</div>
+              </div>
+            </div>
+            <iframe
+              src="/flotte2027.html"
+              title="Interaktive Rikscha-Flotte 2027: alle fünf Fahrzeuge der Mertener Rikschakutscher"
+              style={{width:'100%',height:'520px',border:'none',display:'block'}}
+              loading="lazy"
+              sandbox="allow-scripts"
+            />
+          </div>
+
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'1.5rem',marginBottom:'2.5rem'}}>
             <div className="wachstum-card">
               <div style={{display:'flex',gap:'0.5rem',flexWrap:'wrap',marginBottom:'0.75rem'}}>
